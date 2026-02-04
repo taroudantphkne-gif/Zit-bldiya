@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>زيت بلدي</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma;
+  direction:rtl;
+  background:#f4f6f5;
+}
+
+header{
+  background:#1b5e20;
+  color:#fff;
+  padding:25px;
+  text-align:center;
+}
+
+nav{
+  background:#2e7d32;
+  padding:12px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:0 15px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.hero{
+  background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+  url("https://i.imgur.com/5n8KqgM.jpg") center/cover;
+  color:white;
+  padding:80px 20px;
+  text-align:center;
+}
+
+.hero button{
+  background:#ffcc00;
+  border:none;
+  padding:14px 28px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.products{
+  padding:30px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+
+.product{
+  background:white;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+.product h3{margin:10px 0;}
+.product p{font-weight:bold;}
+
+.product button{
+  background:#25d366;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.about{
+  background:white;
+  padding:30px;
+  text-align:center;
+}
+
+footer{
+  background:#1b5e20;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+
+/* Order box */
+.order-box{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+}
+
+.order-content{
+  background:white;
+  width:320px;
+  margin:120px auto;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.order-content input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+}
+
+.order-content button{
+  width:100%;
+  padding:10px;
+  background:#2e7d32;
+  color:white;
+  border:none;
+}
+
+.close{
+  cursor:pointer;
+  float:left;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 زيت بلدي</h1>
+  <p>زيوت طبيعية أصلية من تارودانت</p>
+</header>
+
+<nav>
+  <a href="#">الرئيسية</a>
+  <a href="#products">المنتجات</a>
+  <a href="#about">من نحن</a>
+  <a href="#contact">تواصل</a>
+</nav>
+
+<section class="hero">
+  <h2>الصحة والجمال من الطبيعة</h2>
+  <button onclick="scrollToProducts()">شوف المنتجات</button>
+</section>
+
+<section id="products" class="products">
+  <div class="product">
+    <h3>زيت أركان بلدي</h3>
+    <p>100 درهم</p>
+    <button onclick="openOrder('زيت أركان بلدي')">كوموند</button>
+  </div>
+
+  <div class="product">
+    <h3>زيت الحبة السوداء</h3>
+    <p>80 درهم</p>
+    <button onclick="openOrder('زيت الحبة السوداء')">كوموند</button>
+  </div>
+
+  <div class="product">
+    <h3>زيت اللوز</h3>
+    <p>70 درهم</p>
+    <button onclick="openOrder('زيت اللوز')">كوموند</button>
+  </div>
+</section>
+
+<div id="orderBox" class="order-box">
+  <div class="order-content">
+    <span class="close" onclick="closeOrder()">×</span>
+    <h3>طلب المنتج</h3>
+    <input id="fname" placeholder="الاسم">
+    <input id="lname" placeholder="النسب">
+    <input id="phone" placeholder="رقم الهاتف">
+    <button onclick="sendOrder()">تأكيد الطلب</button>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <h2>من نحن</h2>
+  <p>
+    زيت بلدي متجر مغربي مختص في الزيوت الطبيعية  
+    جودة، ثقة، وتوصيل سريع
+  </p>
+</section>
+
+<footer id="contact">
+  <p>📞 212622226650</p>
+  <p>📧 taroudant phkne</p>
+  <p>📍 تارودانت - المغرب</p>
+</footer>
+
+<script>
+let productName="";
+
+function scrollToProducts(){
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function openOrder(product){
+  productName=product;
+  document.getElementById("orderBox").style.display="block";
+}
+
+function closeOrder(){
+  document.getElementById("orderBox").style.display="none";
+}
+
+function sendOrder(){
+  let fname=fname=document.getElementById("fname").value;
+  let lname=document.getElementById("lname").value;
+  let phone=document.getElementById("phone").value;
+
+  let msg=`طلب جديد من موقع زيت بلدي
+المنتج: ${productName}
+الاسم: ${fname} ${lname}
+الهاتف: ${phone}`;
+
+  window.open(
+    "https://wa.me/212622226650?text="+encodeURIComponent(msg),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
